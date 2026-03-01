@@ -1,0 +1,147 @@
+/* CV Profesional Ridwan Nurdin Hidayattuloh
+   Layout: Sidebar Statis & Konten Responsif
+*/
+
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --bg: #f0f2f5;
+    --text: #333333;
+    --white: #ffffff;
+    --sidebar-width: 280px; /* Lebar sidebar lebih padat */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    line-height: 1.5;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary);
+    color: var(--white);
+    position: fixed;
+    padding: 15px; /* Padding kecil agar elemen naik ke atas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.profile-img-container {
+    width: 140px; /* Ukuran foto lebih proporsional */
+    height: 140px;
+    border-radius: 12px; /* Kotak dengan sudut halus */
+    border: 3px solid var(--white);
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: var(--white);
+}
+
+.profile-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar h2 {
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.nav-links { list-style: none; width: 100%; }
+
+.nav-links li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin: 4px 0;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links li a i { margin-right: 10px; width: 18px; text-align: center; }
+
+.nav-links li a:hover {
+    background: var(--accent);
+    color: var(--white);
+}
+
+.contact-box {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.75rem;
+}
+
+/* --- MAIN CONTENT --- */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+    width: 100%;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+h1 { font-size: 2rem; color: var(--primary); }
+.role { color: var(--accent); font-weight: 700; margin-bottom: 15px; display: block; }
+
+/* Grid & Items */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.grid div { background: #f1f4f6; padding: 10px; border-radius: 6px; text-align: center; font-size: 0.85rem; }
+
+/* Timeline & Jobs */
+.timeline .item { border-left: 2px solid #ddd; padding: 0 0 20px 20px; position: relative; }
+.badge { background: #e1f5fe; color: #01579b; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .content { margin-left: 0; padding: 15px; }
+}
+/* Gaya untuk daftar keahlian agar tidak menyatu */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap; /* Agar otomatis pindah baris jika penuh */
+    gap: 10px;       /* Jarak antar kotak keahlian */
+    margin-top: 15px;
+}
+
+.skills-container span {
+    background: #f1f4f6;      /* Warna latar kotak */
+    padding: 8px 16px;        /* Jarak teks ke pinggir kotak */
+    border-radius: 8px;       /* Sudut kotak yang tumpul */
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0; /* Garis pinggir tipis */
+    transition: 0.3s;
+    color: var(--primary);
+}
+
+/* Efek saat kursor diarahkan ke kotak keahlian */
+.skills-container span:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}

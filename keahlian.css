@@ -1,0 +1,25 @@
+/* Gaya untuk daftar keahlian agar tidak menyatu */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap; /* Agar otomatis pindah baris jika penuh */
+    gap: 10px;       /* Jarak antar kotak keahlian */
+    margin-top: 15px;
+}
+
+.skills-container span {
+    background: #f1f4f6;      /* Warna latar kotak */
+    padding: 8px 16px;        /* Jarak teks ke pinggir kotak */
+    border-radius: 8px;       /* Sudut kotak yang tumpul */
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0; /* Garis pinggir tipis */
+    transition: 0.3s;
+    color: var(--primary);
+}
+
+/* Efek saat kursor diarahkan ke kotak keahlian */
+.skills-container span:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}
